@@ -1,0 +1,27 @@
+basePath: /
+definitions:
+  health_entity.HealthEntity:
+    properties:
+      status:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: URL Shortener API with Gin
+  title: URL Shortener API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      description: Verifica se a API está rodando
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/health_entity.HealthEntity'
+      summary: Health check da aplicação
+      tags:
+      - Health
+swagger: "2.0"
