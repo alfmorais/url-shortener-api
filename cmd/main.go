@@ -1,7 +1,10 @@
 package main
 
 import (
+	"log"
+	"url-shortener-api/internal/database"
 	health_http "url-shortener-api/internal/health/http"
+	urls_entity "url-shortener-api/internal/urls/entity"
 
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
@@ -15,6 +18,16 @@ import (
 // @description URL Shortener API with Gin
 // @BasePath /
 func main() {
+	db := database.ConnectDB()
+
+	err := db.AutoMigrate(
+		&urls_entity.Urls{},
+		&urls_entity.Clicks{},
+	)
+	if err != nil {
+		log.Fatal("Failed to run migration: ", err)
+	}
+
 	gin.SetMode(gin.ReleaseMode)
 
 	router := gin.Default()
